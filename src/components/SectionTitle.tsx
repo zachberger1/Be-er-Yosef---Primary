@@ -1,0 +1,1 @@
+export default function SectionTitle({ eyebrow, title, description, align = 'left' }: { eyebrow?: string; title: string; description?: string; align?: 'left' | 'center' }) { return <div className={`section-title ${align === 'center' ? 'text-center' : ''}`}>{eyebrow && <span className="section-eyebrow">{eyebrow}</span>}<h2>{title}</h2>{description && <p>{description}</p>}</div> }
