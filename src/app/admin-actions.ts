@@ -12,14 +12,25 @@ export async function signInAdmin(formData: FormData) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
 
   if (error) {
-    redirect('/admin-login?error=Sign-in%20failed.%20Check%20your%20credentials.');
+    // Diagnostic only: reveals the actual authentication error
+    // in the local terminal, not in the browser.
+    console.error('[Admin Login] Supabase authentication error:', {
+      message: error.message,
+      status: error.status,
+      code: error.code,
+    });
+
+    redirect('/admin-login?error=Sign-in%20failed.%20Check%20the%20terminal.');
   }
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user || user.app_metadata?.role !== 'admin') {
+  if (!data.user || data.user.app_metadata?.role !== 'admin') {
     await supabase.auth.signOut();
     redirect('/admin-login?error=This%20account%20is%20not%20authorized%20as%20an%20admin.');
   }
