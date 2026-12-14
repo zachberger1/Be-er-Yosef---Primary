@@ -1,5 +1,6 @@
 import { locations as fallbackLocations, mapSupabaseLocation, type LocationItem, type SupabaseLocationRow } from './locations';
 import { supabase } from './supabase-browser';
+import { agorotToShekels } from './donation-config';
 
 /** Fetch public location records. If configuration is missing or a query fails, return Stage 3 sample data. */
 export async function getLocations(): Promise<LocationItem[]> {
@@ -14,11 +15,16 @@ export async function getLocations(): Promise<LocationItem[]> {
 
   if (error || !data || data.length === 0) return fallbackLocations;
 
+  // public_location_totals() returns verified (paid) location donations in AGOROT.
+  // Convert to whole shekels so they compare with goal_amount.
   let raisedByLocation: Record<string, number> = {};
   const totalsResult = await supabase.rpc('public_location_totals');
   if (!totalsResult.error && Array.isArray(totalsResult.data)) {
     raisedByLocation = Object.fromEntries(
-      totalsResult.data.map((row: { location_id: string; total_raised: number | string }) => [row.location_id, Number(row.total_raised) || 0]),
+      totalsResult.data.map((row: { location_id: string; total_raised: number | string }) => [
+        row.location_id,
+        agorotToShekels(Number(row.total_raised) || 0),
+      ]),
     );
   }
 

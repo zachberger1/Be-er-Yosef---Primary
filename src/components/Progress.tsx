@@ -1,7 +1,9 @@
 import { money } from '../lib/locations';
 
 export default function Progress({ raised, goal }: { raised: number; goal: number }) {
-    const percent = Math.min(100, Math.round((raised / goal) * 100));
+    // A goal of 0 means no goal has been set yet — avoid dividing by zero.
+    const hasGoal = goal > 0;
+    const percent = hasGoal ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
 
     return (
         <div className="funding">
@@ -9,13 +11,14 @@ export default function Progress({ raised, goal }: { raised: number; goal: numbe
                 <span>
                     <strong>{money(raised)}</strong> raised
                 </span>
-                <span>Goal {money(goal)}</span>
+                <span>{hasGoal ? `Goal ${money(goal)}` : 'Goal coming soon'}</span>
             </div>
             <div className="funding-bar">
                 <span style={{ width: `${percent}%` }} />
             </div>
-          <div className="funding-percent">{percent || 0}% funded</div>
-
+            <div className="funding-percent">
+                {hasGoal ? `${percent}% funded` : 'Every contribution counts'}
+            </div>
         </div>
     );
 }

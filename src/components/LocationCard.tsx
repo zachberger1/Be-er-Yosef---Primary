@@ -7,7 +7,8 @@ export default function LocationCard({ location }: { location: LocationItem }) {
     return (
         <article className="location-card">
             <div className="location-photo">
-                <img src={location.image} alt={location.imageAlt} />
+                {/* Only render the image when the location has one (empty src causes a browser warning). */}
+                {location.image && <img src={location.image} alt={location.imageAlt} />}
                 <span className={`status status-${location.status.toLowerCase()}`}>
                     {location.status}
                 </span>

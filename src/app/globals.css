@@ -1030,6 +1030,100 @@ em {
     margin: 0
 }
 
+/* Stage 6: donation form messages and states */
+.form-error {
+    display: block;
+    padding: 12px;
+    border-radius: 4px;
+    background: #fdecec;
+    color: #9b2c2c;
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0
+}
+
+.field-optional {
+    font-weight: 400;
+    color: var(--muted)
+}
+
+.donate-submit:disabled {
+    opacity: .7;
+    cursor: wait
+}
+
+/* Stage 6: donation success / cancelled pages */
+.donation-result {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--off);
+    border: 1px solid #e2eaf0;
+    border-radius: 7px;
+    text-align: center
+}
+
+.donation-result h2 {
+    color: var(--navy);
+    margin: 14px 0 10px
+}
+
+.donation-result p {
+    color: var(--muted);
+    margin: 0 0 12px
+}
+
+.donation-result-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ice);
+    color: var(--deep)
+}
+
+.donation-summary {
+    margin: 22px 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    border-top: 1px solid var(--border)
+}
+
+.donation-summary li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px
+}
+
+.donation-summary li span {
+    color: var(--muted)
+}
+
+.donation-summary li strong {
+    color: var(--navy);
+    text-align: right
+}
+
+.donation-result-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px
+}
+
+@media(max-width:640px) {
+    .donation-result {
+        padding: 26px 20px
+    }
+}
+
 @media(max-width:1000px) {
     .container {
         width: min(100% - 40px, 900px)

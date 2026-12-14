@@ -23,8 +23,9 @@ export const locations: LocationItem[] = [
   // { id: 'community-stop', slug: 'community-stop', name: 'Community Transit Stop', address: 'Jerusalem, Israel', description: 'Helping commuters and families stay refreshed throughout the day.', status: 'Upcoming', raised: 0, goal: 8000, image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85', imageAlt: 'Community outdoor space', isFeatured: false, showInSlideshow: false, sortOrder: 3 },
 ];
 
+/** Formats a whole-shekel amount, e.g. 1000 -> "₪1,000". */
 export const money = (amount: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(amount);
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'ILS', maximumFractionDigits: 0 }).format(amount);
 
 
 export type SupabaseLocationRow = {
